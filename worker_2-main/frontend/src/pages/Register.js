@@ -15,7 +15,8 @@ const Register = ({ setUser }) => {
   const [formData, setFormData] = useState({
     email: "",
     password: "",
-    name: ""
+    name: "",
+    years_of_experience: ""
   });
   const [loading, setLoading] = useState(false);
 
