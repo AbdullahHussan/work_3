@@ -289,6 +289,23 @@ const WorkerDashboard = ({ user, onLogout }) => {
                   </div>
                 </div>
 
+                <div>
+                  <Label>Years of Experience</Label>
+                  {editing ? (
+                    <Input
+                      data-testid="experience-input"
+                      type="number"
+                      step="0.5"
+                      min="0"
+                      placeholder="e.g., 5 or 2.5"
+                      value={formData.years_of_experience}
+                      onChange={(e) => setFormData({ ...formData, years_of_experience: e.target.value })}
+                    />
+                  ) : (
+                    <p className="text-gray-700 mt-1">{profile.years_of_experience ? `${profile.years_of_experience} years` : "Not specified"}</p>
+                  )}
+                </div>
+
                 <div className="grid md:grid-cols-2 gap-4">
                   <div>
                     <Label>Hourly Rate ($)</Label>
