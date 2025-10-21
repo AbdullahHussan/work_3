@@ -208,6 +208,22 @@ const Register = ({ setUser }) => {
                 required
               />
             </div>
+            {userType === 'worker' && (
+              <div>
+                <Label htmlFor="years_of_experience">Years of Experience</Label>
+                <Input
+                  id="years_of_experience"
+                  data-testid="register-experience-input"
+                  type="number"
+                  step="0.5"
+                  min="0"
+                  placeholder="e.g., 2.5"
+                  value={formData.years_of_experience}
+                  onChange={(e) => setFormData({ ...formData, years_of_experience: e.target.value })}
+                  required
+                />
+              </div>
+            )}
             <div className="flex gap-3 pt-4">
               <Button
                 data-testid="register-back-btn"
