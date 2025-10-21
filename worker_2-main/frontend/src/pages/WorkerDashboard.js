@@ -57,7 +57,8 @@ const WorkerDashboard = ({ user, onLogout }) => {
         hourly_rate: response.data.hourly_rate || "",
         daily_rate: response.data.daily_rate || "",
         location: response.data.location || "",
-        bio: response.data.bio || ""
+        bio: response.data.bio || "",
+        years_of_experience: response.data.years_of_experience || ""
       });
     } catch (error) {
       toast.error("Failed to load profile");
