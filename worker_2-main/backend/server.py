@@ -382,6 +382,7 @@ async def search_workers(
                 daily_rate=profile.get('daily_rate'),
                 location=profile.get('location', ''),
                 bio=profile.get('bio', ''),
+                years_of_experience=profile.get('years_of_experience', 0.0),
                 average_rating=profile.get('average_rating', 0.0),
                 total_reviews=profile.get('total_reviews', 0)
             ))
@@ -421,6 +422,7 @@ async def get_workers_feed(current_user: dict = Depends(get_current_user)):
                 daily_rate=profile.get('daily_rate'),
                 location=profile.get('location', ''),
                 bio=profile.get('bio', ''),
+                years_of_experience=profile.get('years_of_experience', 0.0),
                 average_rating=profile.get('average_rating', 0.0),
                 total_reviews=profile.get('total_reviews', 0)
             ))
