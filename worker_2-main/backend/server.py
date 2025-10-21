@@ -82,6 +82,7 @@ class WorkerProfile(BaseModel):
     daily_rate: Optional[float] = None
     location: str = ""
     bio: str = ""
+    years_of_experience: float = 0.0
     average_rating: float = 0.0
     total_reviews: int = 0
     updated_at: datetime = Field(default_factory=lambda: datetime.now(timezone.utc))
