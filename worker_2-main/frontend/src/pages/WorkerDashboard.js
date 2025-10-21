@@ -99,7 +99,8 @@ const WorkerDashboard = ({ user, onLogout }) => {
       const updateData = {
         ...formData,
         hourly_rate: formData.hourly_rate ? parseFloat(formData.hourly_rate) : null,
-        daily_rate: formData.daily_rate ? parseFloat(formData.daily_rate) : null
+        daily_rate: formData.daily_rate ? parseFloat(formData.daily_rate) : null,
+        years_of_experience: formData.years_of_experience ? parseFloat(formData.years_of_experience) : null
       };
       await axios.put(`${API}/workers/profile`, updateData);
       toast.success("Profile updated successfully!");
