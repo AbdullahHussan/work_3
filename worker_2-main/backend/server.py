@@ -96,6 +96,7 @@ class WorkerProfileUpdate(BaseModel):
     daily_rate: Optional[float] = None
     location: Optional[str] = None
     bio: Optional[str] = None
+    years_of_experience: Optional[float] = None
 
 class HirerProfile(BaseModel):
     model_config = ConfigDict(extra="ignore")
