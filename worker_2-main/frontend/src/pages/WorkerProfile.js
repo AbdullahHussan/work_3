@@ -124,6 +124,15 @@ const WorkerProfile = ({ user }) => {
                   <p className="text-gray-700">{worker.bio || "No bio provided"}</p>
                 </div>
 
+                {worker.years_of_experience > 0 && (
+                  <div>
+                    <h3 className="font-semibold text-lg mb-2">Experience</h3>
+                    <p className="text-gray-700 text-xl font-semibold text-indigo-600">
+                      {worker.years_of_experience} years
+                    </p>
+                  </div>
+                )}
+
                 {worker.work_industry && (
                   <div>
                     <h3 className="font-semibold text-lg mb-2">Industry</h3>
