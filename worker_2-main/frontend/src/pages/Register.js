@@ -22,16 +22,33 @@ const Register = ({ setUser }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    // Validate years of experience for workers
+    if (userType === 'worker' && (!formData.years_of_experience || parseFloat(formData.years_of_experience) < 0)) {
+      toast.error("Please enter valid years of experience");
+      return;
+    }
+    
     setLoading(true);
 
     try {
       const response = await axios.post(`${API}/auth/register`, {
-        ...formData,
+        email: formData.email,
+        password: formData.password,
+        name: formData.name,
         user_type: userType
       });
 
       setAuthToken(response.data.access_token);
       setUser(response.data.user);
+      
+      // If worker, update profile with years of experience
+      if (userType === 'worker') {
+        await axios.put(`${API}/workers/profile`, {
+          years_of_experience: parseFloat(formData.years_of_experience)
+        });
+      }
+      
       toast.success("Registration successful!");
       navigate(userType === 'worker' ? '/worker/dashboard' : '/hirer/dashboard');
     } catch (error) {
