@@ -154,6 +154,7 @@ class WorkerPublic(BaseModel):
     daily_rate: Optional[float]
     location: str
     bio: str
+    years_of_experience: float
     average_rating: float
     total_reviews: int
 
