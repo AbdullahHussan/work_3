@@ -29,7 +29,8 @@ const WorkerDashboard = ({ user, onLogout }) => {
     hourly_rate: "",
     daily_rate: "",
     location: "",
-    bio: ""
+    bio: "",
+    years_of_experience: ""
   });
   
   const [newSkill, setNewSkill] = useState("");
