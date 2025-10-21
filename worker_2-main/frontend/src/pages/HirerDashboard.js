@@ -376,6 +376,13 @@ const HirerDashboard = ({ user, onLogout }) => {
                     <CardContent className="space-y-4">
                       <p className="text-gray-700">{worker.bio || "No bio provided"}</p>
                       
+                      {worker.years_of_experience > 0 && (
+                        <div className="flex items-center gap-2 text-sm">
+                          <span className="font-semibold text-indigo-600">Experience:</span>
+                          <span className="text-gray-700">{worker.years_of_experience} years</span>
+                        </div>
+                      )}
+                      
                       <div>
                         <p className="text-sm font-semibold text-gray-700 mb-1">Categories:</p>
                         <div className="flex flex-wrap gap-1">
